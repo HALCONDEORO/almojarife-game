@@ -8,21 +8,21 @@ A maritime trading game set around Iberia and North Africa in the 15th-16th cent
 
 - [Play in a desktop browser](https://halcondeoro.github.io/almojarife-game/).
 - [Source releases and release notes](https://github.com/HALCONDEORO/almojarife-game/releases).
-- [Desktop packages: beta.2 (older build)](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.2). Newer source-only releases do not include installers.
+- [Desktop packages: v0.5.0-beta.6](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.6), the only published release. Earlier beta releases were removed; their tags remain in the repository.
 - [Detailed player guide (Spanish)](docs/COMO-JUGAR.md).
 
 ## Version and beta status
 
-This README describes integrated source through `1682657f585398e8419c7f3ea03b898ba33478d5` on 1 November 2026. **Source, the hosted game and desktop downloads are separate checkpoints.** An open PR is not a released feature, and this document does not certify the currently hosted build.
+This README describes integrated source through `6fef49dda7fee6977b093648673c6350d8065584` on 23 November 2026. **Source, the hosted game and desktop downloads are separate checkpoints.** An open PR is not a released feature, and this document does not certify the currently hosted build.
 
 | Checkpoint | What it contains |
 | --- | --- |
-| [v0.5.0-beta.4](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.4) | Source-only checkpoint, published 28 October 2026 at immutable commit `b4abf57dc565b5858bdb30149627ae70e9c95af8`. No attached desktop packages. The later shipyard cargo-cost explanation (#671) is not in this tag. |
-| [v0.5.0-beta.3](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.3) | Source-only pre-release, published 28 October 2026 at immutable commit `0a885d4db2b698bbe33ba4cf3d2b62407ba82bc1`. No attached desktop packages. Later main-branch navigation and Settings fixes are not in this tag. |
-| [v0.5.0-beta.2](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.2) | Desktop binary checkpoint. Six desktop packages and `SHA256SUMS.txt`, published 27 October 2026. These packages do not contain later main-branch work. |
-| Current source | Adds, since beta.4: visible shipyard weapon cargo costs, multi-day quoted hull **repair orders** with a visible cancellation refund and retained cost, warehouse **storage summary, outflow locks and hired watch** (guards, security grade, weekly wages), explicitly unconfirmed dockside price reports, effective-population and housing fixes, plus navigation, Settings, pause/save and recovery fixes. See the [changes since beta.4](https://github.com/HALCONDEORO/almojarife-game/compare/v0.5.0-beta.4...main); this comparison advances as main changes. |
+| [v0.5.0-beta.6](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.6) | Desktop binary checkpoint, published 17 November 2026. Seven assets: Windows x64 Setup EXE and portable EXE, macOS Apple Silicon DMG and ZIP (no Intel Mac build), Linux x64 AppImage and DEB, and `SHA256SUMS.txt`. The only published release. |
+| v0.5.0-beta.5 | Source-only checkpoint from 13 November 2026. Its release was later removed and only beta.6 remains published; the [tag](https://github.com/HALCONDEORO/almojarife-game/tree/v0.5.0-beta.5) remains. No desktop packages were attached. |
+| v0.5.0-beta.4 and earlier | Source checkpoints from 28 October 2026 and earlier. Their releases were later removed; the tags (for example [v0.5.0-beta.4](https://github.com/HALCONDEORO/almojarife-game/tree/v0.5.0-beta.4)) remain in the repository. |
+| Current source | Adds, since beta.6: escorted prizes stay in station with their winner and share every voyage-time shift (#812), and prototype construction controls are removed from the player city view (#973). Also merged without player-visible behavior change: modal focus test coverage (#811), an internal encounter-outcome refactor, and a development-only Electron bump (#972). See the [changes since beta.6](https://github.com/HALCONDEORO/almojarife-game/compare/v0.5.0-beta.6...main); this comparison advances as main changes. |
 
-The next beta checkpoint is due after **20 mainline merged PRs, or a large change**. The earlier dated source checkpoint `a5a880c` recorded 70 mainline PRs since beta.4, already past that threshold; this README does not maintain a live merge counter. Cutting a new release remains a manual decision. Release preparation still needs exact-commit review, green CI, relevant playtests and honest notes; the preparation workflow does not automatically publish or build desktop packages. No new release or installer is announced here.
+The next beta checkpoint is due after **20 mainline merged PRs, or a large change**; this README does not maintain a live merge counter. Cutting a new release remains a manual decision. Release preparation still needs exact-commit review, green CI, relevant playtests and honest notes; the preparation workflow does not automatically publish or build desktop packages. No new release or installer is announced here.
 
 This is an unfinished beta. Campaign completion, economy balance, save migration, accessibility and browser coverage are not declared complete. Export a save backup before trying another version. Compatibility with every older save is not promised.
 
@@ -73,6 +73,8 @@ The current base world data contains **33 cities and 20 goods**. These are game 
 - **Cities and your house:** a 2D city with selectable buildings, plots, warehouses, stewards, workshops, banking, contracts and council services. Costs and requirements are shown in each window; some buildings are scenery without services.
 - **Warehouse automation:** a steward buys only the deficit to a stock target and sells above a chosen stock floor. A full outflow lock blocks voluntary sales, loading and construction withdrawals while still allowing storing and purchases; it is not a partial stock reservation or protection from legal seizure.
 - **Voyage and campaign decisions:** weather, sea events, pirates, ranks, missions and council/justice systems. Availability depends on the game state; this is not a claim that the campaign has been fully playtested.
+- **Integrated in source after the 1 November checkpoint (present in code; not playtested or certified here):** warehouse **governor** with levels 1 to 3 and templates (#801, #803, #805); **achievements** (#797); **crew transfer** between ships (#807); a **route diary** of each stop's planned orders and results (#806); escorted prizes keep their escort's identity (#808); battle results applied once (#809); a **city construction queue** (#810); best-deal helper for the hold (#830); keyboard reordering of route draft stops (#843); individual save-slot export and Continue revalidation (#790, #789). Verified by reading source only; no playtest evidence is claimed.
+- **Opt-in, off by default:** **long missions** for open-ended campaigns (#962) need the `longMissions` option and an open-ended game; the **weekly consumption planner** (#963) is a read-only reference table in the city view, shown only when the page URL carries `?weeklyplanning=1`. Neither appears in a normal game.
 - **Settings:** language, text size, reduced motion, sound and time options. Large text keeps the Settings window within the viewport and scrolls its body when needed.
 
 ## Saves and recovery
@@ -117,15 +119,15 @@ Older images remain in `docs/img/` to preserve existing links; they are not pres
 
 ## Desktop downloads
 
-For the currently available desktop packages, open [beta.2 downloads](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.2), an older build. For source checkpoints and notes, open [all releases](https://github.com/HALCONDEORO/almojarife-game/releases). Read the notes for the version you choose. **Do not assume every beta has binaries, checksums or signatures.** Beta.3 and beta.4 are source-only. Beta.2 currently offers:
+The only published release is [v0.5.0-beta.6](https://github.com/HALCONDEORO/almojarife-game/releases/tag/v0.5.0-beta.6) (17 November 2026, pre-release). Earlier beta releases were removed; their tags remain. For source checkpoints and notes, open [all releases](https://github.com/HALCONDEORO/almojarife-game/releases). **Do not assume every future beta has binaries, checksums or signatures.** Beta.6 offers:
 
-| Platform | Beta.2 assets |
+| Platform | Beta.6 assets |
 | --- | --- |
 | Windows x64 | Setup EXE or portable EXE |
 | macOS Apple Silicon / ARM64 | DMG or ZIP; not an Intel Mac build |
 | Linux x64 | AppImage or DEB for Debian/Ubuntu |
 
-For beta.2, download `SHA256SUMS.txt` alongside the chosen package and compare its SHA-256 hash with the matching filename. On Linux, use `sha256sum -c SHA256SUMS.txt --ignore-missing`; on macOS, use `shasum -a 256 <downloaded-file>`; in Windows PowerShell, use `Get-FileHash <downloaded-file> -Algorithm SHA256` and compare the result with the manifest.
+Download `SHA256SUMS.txt` alongside the chosen package and compare its SHA-256 hash with the matching filename. On Linux, use `sha256sum -c SHA256SUMS.txt --ignore-missing`; on macOS, use `shasum -a 256 <downloaded-file>`; in Windows PowerShell, use `Get-FileHash <downloaded-file> -Algorithm SHA256` and compare the result with the manifest.
 
 Checksums are not platform code signing. Read the [signing policy](docs/code-signing-policy.md) and [verification guide](docs/release-signing.md), but verify which assets actually exist for your release. Do not disable OS protections to install a beta. Package availability does not mean every installer, OS trust prompt or complete campaign was tested on that platform.
 
