@@ -13,7 +13,7 @@ A maritime trading game set around Iberia and North Africa in the 15th-16th cent
 
 ## Version and beta status
 
-This README describes integrated source through `6fef49dda7fee6977b093648673c6350d8065584` on 23 November 2026. **Source, the hosted game and desktop downloads are separate checkpoints.** An open PR is not a released feature, and this document does not certify the currently hosted build.
+This README describes integrated source through `dfd26a33972c06226f120fc1af321117d33afb6f` on 2 December 2026; the changes since `6fef49dda7fee6977b093648673c6350d8065584` (23 November 2026) are docs and the version label only. **Source, the hosted game and desktop downloads are separate checkpoints.** An open PR is not a released feature, and this document does not certify the currently hosted build.
 
 | Checkpoint | What it contains |
 | --- | --- |
@@ -32,7 +32,7 @@ English button names are used below; the screenshots show the Spanish interface.
 
 1. Choose **New game**, name your merchant house and character, and choose a home port. A new game opens the city and tutorial. Returning with Back keeps the form draft until a campaign starts (not across a browser reload).
 2. Open **Market**, choose a quantity and buy a good. Check the price, your coins and available cargo space before buying.
-3. Use **Back to map**. With your ship selected, **right-click** an explored port to sail in a new free-navigation game. Left-clicking is not a sail order. A charted but unexplored port is not the same as an explored destination.
+3. Use **Back to map**. With your ship selected, **right-click** an explored port to sail in a new free-navigation game (the new-game dialog labels free navigation experimental; it is checked by default there). Left-clicking is not a sail order. A charted but unexplored port is not the same as an explored destination.
 4. Press **Resume** so time advances. At the destination, sell in its Market. The tutorial requires a manual, profitable sale of purchased cargo, not selling at a loss or letting an automatic route do it for you.
 5. Visit the **Shipyard** with your docked ship. A sound hull completes the inspection for free; a damaged hull needs a normal repair order at the quoted price. Then visit **Town hall** and accept a council contract to complete the six-step tutorial. Missions wait while the tutorial is active; you can skip it or replay a completed/skipped tutorial from Settings.
 6. Keep coins for upkeep and settlements. **Reports** holds trading history and accounts; **Messages** holds notices and events. Cargo value is not cash available to pay a bill.
@@ -165,4 +165,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), the [co
 
 ## Licences
 
-Code and game data: [MIT](LICENSE). Original art and documents: [CC BY 4.0](LICENSE-ART.md). Third-party credits and licences: [CREDITS.md](CREDITS.md). Cartography: Natural Earth. The name "Almojarife" is provisional.
+Code and game data: [MIT](LICENSE). Original art and documents: [CC BY 4.0](LICENSE-ART.md). Third-party credits and licences: [CREDITS.md](CREDITS.md). Cartography: Natural Earth. The name "Almojarife" is definitive.
