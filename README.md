@@ -13,7 +13,7 @@ A maritime trading game set around Iberia and North Africa in the 15th-16th cent
 
 ## Version and beta status
 
-This README describes integrated source through `dfd26a33972c06226f120fc1af321117d33afb6f` on 2 December 2026; the changes since `6fef49dda7fee6977b093648673c6350d8065584` (23 November 2026) are docs-only. **Source, the hosted game and desktop downloads are separate checkpoints.** An open PR is not a released feature, and this document does not certify the currently hosted build.
+This README describes integrated source through `dfd26a33972c06226f120fc1af321117d33afb6f` on 2 December 2026; the changes since `6fef49dda7fee6977b093648673c6350d8065584` (23 November 2026) are docs and the version label only. **Source, the hosted game and desktop downloads are separate checkpoints.** An open PR is not a released feature, and this document does not certify the currently hosted build.
 
 | Checkpoint | What it contains |
 | --- | --- |
