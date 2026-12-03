@@ -17,10 +17,16 @@ function consumerMatcher(consumer) {
 }
 
 test('modern glob consumers resolve the patched named API, legacy consumers stay callable', () => {
+  // app-builder-lib is overridden to 11.0.10 (fixes the Dependabot alert for
+  // 11.0.0-11.0.6). @electron/universal stays on its 9.x line: 9.0.9 is outside
+  // the alerted range, and forcing 11.x there collapses the legacy nested
+  // minimatch copies (asar/dir-compare/glob/filelist), which break on the
+  // non-callable 11.x export (npm override limitation).
+  const PINNED = { 'app-builder-lib': '11.0.10', '@electron/universal': '9.0.9' };
   for (const consumer of ['app-builder-lib', '@electron/universal']) {
     const matcher = consumerMatcher(consumer);
     const manifest = require(require.resolve('minimatch/package.json', { paths: [require.resolve(consumer)] }));
-    assert.equal(manifest.version, '11.0.3', consumer);
+    assert.equal(manifest.version, PINNED[consumer], consumer);
     assert.equal(matcher.minimatch('app/index.html', '**/*.html'), true, consumer);
   }
   for (const consumer of ['@electron/asar', 'dir-compare', 'glob']) {
